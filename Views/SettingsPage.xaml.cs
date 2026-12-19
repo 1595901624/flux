@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 using Flux.Services;
 using Flux.Utils;
 using Flux.Core.Config;
+using Flux.Core.Update;
 using Flux.Core.Localization;
 
 namespace Flux.Views;
@@ -31,7 +32,13 @@ public sealed partial class SettingsPage : Page
     public SettingsPage()
     {
         InitializeComponent();
-        Loaded += async (_, _) => await LoadFromConfigAsync();
+        Loaded += async (_, _) =>
+        {
+            AppServices.Core.CoreStarted += OnCoreStarted;
+            await LoadFromConfigAsync();
+            await RefreshCoreVersionAsync();
+        };
+        Unloaded += (_, _) => AppServices.Core.CoreStarted -= OnCoreStarted;
     }
 
     private static string GetAppVersion()
@@ -104,7 +111,7 @@ public sealed partial class SettingsPage : Page
             ControllerSecretBox.Password = secretInfo;
             ProxyGuardSwitch.IsOn = settings.EnableProxyGuard;
             BypassBox.Text = settings.SystemProxyBypass;
-            MixedPortBox.Value = AppServices.Config.MixedPort;
+            LoadProxyPorts();
             AllowLanSwitch.IsOn = AppServices.Config.GetBool("allow-lan", false);
             Ipv6Switch.IsOn = AppServices.Config.GetBool("ipv6", true);
             TunSwitch.IsOn = settings.EnableTunMode;
@@ -229,41 +236,100 @@ public sealed partial class SettingsPage : Page
 
     // ---------- Clash 设置 ----------
 
-    private async void MixedPort_Changed(NumberBox sender, NumberBoxValueChangedEventArgs args)
+    /// <summary>
+    /// 从持久化配置加载端口和独立监听开关
+    /// </summary>
+    private void LoadProxyPorts()
+    {
+        var config = AppServices.Config;
+        var loading = _loading;
+        _loading = true;
+        MixedPortBox.Value = config.MixedPort;
+        HttpPortBox.Value = config.HttpPort;
+        SocksPortBox.Value = config.SocksPort;
+        HttpPortSwitch.IsOn = config.Settings.EnableHttpPort;
+        SocksPortSwitch.IsOn = config.Settings.EnableSocksPort;
+        _loading = loading;
+    }
+
+    /// <summary>
+    /// 保存端口号，只有正在监听的端口需要重载内核
+    /// </summary>
+    private async void ProxyPort_Changed(NumberBox sender, NumberBoxValueChangedEventArgs args)
     {
         if (_loading) return;
-        var port = (int)MixedPortBox.Value;
-        if (port < 1024 || port > 65535) return;
-        var previous = AppServices.Config.MixedPort;
-        if (port == previous) return;
-        // 保存前检测端口占用（无效输入不写入配置）
-        if (!Flux.Core.Utils.PortUtils.IsPortFree(port))
+        var config = AppServices.Config;
+        var settings = config.Settings;
+        var (key, previous, enabled) = sender == MixedPortBox
+            ? ("mixed-port", config.MixedPort, true)
+            : sender == HttpPortBox
+                ? ("port", config.HttpPort, settings.EnableHttpPort)
+                : ("socks-port", config.SocksPort, settings.EnableSocksPort);
+        if (args.NewValue is not (>= 1024 and <= 65535) || args.NewValue != Math.Truncate(args.NewValue))
         {
-            _loading = true;
-            MixedPortBox.Value = previous;
-            _loading = false;
-            var dialog = new LocalizedContentDialog
-            {
-                XamlRoot = XamlRoot,
-                Title = L10n.T("Msg_PortOccupiedTitle"),
-                Content = L10n.F("Msg_PortOccupiedBody", port),
-                CloseButtonText = L10n.T("Common_OK"),
-            };
-            await dialog.ShowAsync();
+            LoadProxyPorts();
             return;
         }
-        AppServices.Config.PatchClashBase("mixed-port", port);
-        if (await AppServices.Core.ApplyConfigAsync())
+        var port = (int)args.NewValue;
+        if (port == previous || (enabled && !await CheckProxyPortAsync(port))) return;
+
+        config.PatchClashBase(key, port);
+        if (!enabled) return;
+        if (!await AppServices.Core.ApplyConfigAsync())
         {
-            var settings = AppServices.Config.Settings;
+            config.PatchClashBase(key, previous);
+            LoadProxyPorts();
+            await ShowApplyFailureAsync();
+            return;
+        }
+
+        // Windows 系统代理只使用混合端口
+        if (sender == MixedPortBox)
             await Task.Run(() => AppServices.SysProxy.Apply(settings));
-            return;
-        }
-        AppServices.Config.PatchClashBase("mixed-port", previous);
-        _loading = true;
-        MixedPortBox.Value = previous;
-        _loading = false;
+    }
+
+    /// <summary>
+    /// 单独启停 HTTP 或 SOCKS5 监听，关闭时保留端口号
+    /// </summary>
+    private async void ProxyPort_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        var config = AppServices.Config;
+        var toggle = (ToggleSwitch)sender;
+        var http = toggle == HttpPortSwitch;
+        var enabled = toggle.IsOn;
+        var previous = http ? config.Settings.EnableHttpPort : config.Settings.EnableSocksPort;
+        if (enabled == previous) return;
+        if (enabled && !await CheckProxyPortAsync(http ? config.HttpPort : config.SocksPort)) return;
+
+        if (http) config.Settings.EnableHttpPort = enabled;
+        else config.Settings.EnableSocksPort = enabled;
+        config.SaveSettings();
+        if (await AppServices.Core.ApplyConfigAsync()) return;
+
+        if (http) config.Settings.EnableHttpPort = previous;
+        else config.Settings.EnableSocksPort = previous;
+        config.SaveSettings();
+        LoadProxyPorts();
         await ShowApplyFailureAsync();
+    }
+
+    /// <summary>
+    /// 检测即将监听的端口，遇到冲突时恢复原设置并提示用户
+    /// </summary>
+    private async Task<bool> CheckProxyPortAsync(int port)
+    {
+        if (Flux.Core.Utils.PortUtils.IsPortFree(port)) return true;
+        LoadProxyPorts();
+        var dialog = new LocalizedContentDialog
+        {
+            XamlRoot = XamlRoot,
+            Title = L10n.T("Msg_PortOccupiedTitle"),
+            Content = L10n.F("Msg_PortOccupiedBody", port),
+            CloseButtonText = L10n.T("Common_OK"),
+        };
+        await dialog.ShowAsync();
+        return false;
     }
 
     private async void AllowLan_Toggled(object sender, RoutedEventArgs e)
@@ -861,6 +927,115 @@ public sealed partial class SettingsPage : Page
         catch (Exception ex)
         {
             await ShowInfoAsync(L10n.T("Msg_ExportFailed"), ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// 托盘切换 TUN 也会重启内核，刷新当前页面的版本与可用操作
+    /// </summary>
+    private void OnCoreStarted()
+    {
+        DispatcherQueue.TryEnqueue(async () =>
+        {
+            if (CoreOnline.IsEnabled) await RefreshCoreVersionAsync();
+        });
+    }
+
+    /// <summary>
+    /// 显示实际运行的版本和当前模式支持的操作
+    /// </summary>
+    private async Task RefreshCoreVersionAsync()
+    {
+        var version = await AppServices.Api.GetVersionAsync() ?? L10n.T("VM_NotRunning");
+        CoreVersion.Text = L10n.F("Diag_CoreVersion", version);
+        var available = Paths.CanUseUserCore;
+        CoreActions.Visibility = available ? Visibility.Visible : Visibility.Collapsed;
+        CoreRestore.IsEnabled = available && Paths.CoreUpdater.ActivePath is not null;
+        CoreModeHint.Visibility = available ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    /// <summary>
+    /// 检查官方更新、导入离线包或恢复内置版本，确认后再重启内核
+    /// </summary>
+    private async void ManageCore_Click(object sender, RoutedEventArgs e)
+    {
+        CoreOnline.IsEnabled = CoreImport.IsEnabled = CoreRestore.IsEnabled = false;
+        CoreProgress.IsIndeterminate = true;
+        CoreProgress.Visibility = Visibility.Visible;
+        try
+        {
+            var updater = Paths.CoreUpdater;
+            using var client = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromMinutes(2) };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Flux-Mihomo-Update");
+            UpdateAsset? asset = null;
+            string? localPath = null;
+            var detail = L10n.T("Core_Bundled");
+            if (ReferenceEquals(sender, CoreOnline))
+            {
+                var current = await AppServices.Api.GetVersionAsync();
+                var json = await client.GetStringAsync("https://api.github.com/repos/MetaCubeX/mihomo/releases/latest");
+                var release = updater.SelectRelease(json);
+                if (current is not null && UpdateManifestParser.CompareVersions(
+                    UpdateManifestParser.NormalizeVersion(release.Version),
+                    UpdateManifestParser.NormalizeVersion(current)) <= 0)
+                {
+                    await ShowInfoAsync("Mihomo", L10n.F("Msg_UpToDate", current));
+                    return;
+                }
+                asset = release.Asset;
+                detail = L10n.F("Msg_NewVersion", release.Version) + "\n" + asset.Name;
+            }
+            else if (ReferenceEquals(sender, CoreImport))
+            {
+                var picker = new Windows.Storage.Pickers.FileOpenPicker();
+                WinRT.Interop.InitializeWithWindow.Initialize(picker,
+                    WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindow));
+                picker.FileTypeFilter.Add(".zip");
+                var file = await picker.PickSingleFileAsync();
+                if (file is null) return;
+                localPath = file.Path;
+                detail = file.Name + "\n" + L10n.T("Core_TrustZip");
+            }
+
+            var dialog = new LocalizedContentDialog
+            {
+                XamlRoot = XamlRoot,
+                Title = "Mihomo",
+                Content = detail + "\n\n" + L10n.T("Core_RestartHint"),
+                PrimaryButtonText = L10n.T("Common_OK"),
+                CloseButtonText = L10n.T("Common_Cancel"),
+                DefaultButton = ContentDialogButton.Close,
+            };
+            if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
+
+            // 离线导入不依赖 GitHub，在线包必须先匹配发布清单摘要
+            byte[]? bytes = null;
+            if (asset is not null)
+            {
+                bytes = await client.GetByteArrayAsync(asset.BrowserDownloadUrl);
+                MihomoUpdater.VerifyDownload(bytes, asset.Digest);
+            }
+            using Stream? zip = bytes is not null ? new MemoryStream(bytes)
+                : localPath is not null ? File.OpenRead(localPath) : null;
+            if (!Paths.CanUseUserCore)
+            {
+                await ShowInfoAsync("Mihomo", L10n.T("Core_Mode"));
+                return;
+            }
+            await updater.SwitchAsync(zip, AppServices.Core.RestartAsync);
+            await RefreshCoreVersionAsync();
+            await ShowInfoAsync(L10n.T("Msg_Applied"), CoreVersion.Text);
+        }
+        catch (Exception ex)
+        {
+            await ShowInfoAsync(L10n.T("Msg_ApplyFailedTitle"), ex.Message);
+        }
+        finally
+        {
+            CoreProgress.Visibility = Visibility.Collapsed;
+            CoreProgress.IsIndeterminate = false;
+            CoreOnline.IsEnabled = CoreImport.IsEnabled = true;
+            CoreRestore.IsEnabled = Paths.CoreUpdater.ActivePath is not null;
         }
     }
 

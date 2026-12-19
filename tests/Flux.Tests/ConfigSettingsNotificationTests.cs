@@ -15,6 +15,23 @@ public sealed class ConfigSettingsNotificationTests : IDisposable
         Paths.AppSettingsFile = Path.Combine(_directory, "settings.yaml");
     }
 
+    /// <summary>
+    /// 旧设置默认关闭独立监听，保存后保留各自的开关状态
+    /// </summary>
+    [Fact]
+    public void LegacySettingsDefaultToMixedPortOnly()
+    {
+        var settings = AppSettings.Deserialize("enable-system-proxy: true");
+        Assert.False(settings.EnableHttpPort);
+        Assert.False(settings.EnableSocksPort);
+
+        settings.EnableHttpPort = true;
+        var saved = AppSettings.Deserialize(settings.Serialize());
+        Assert.True(saved.EnableHttpPort);
+        Assert.False(saved.EnableSocksPort);
+        Assert.True(saved.EnableSystemProxy);
+    }
+
     [Fact]
     public void ToggleAndRollbackNotifyWithLatestPersistedProxyState()
     {

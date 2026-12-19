@@ -18,10 +18,20 @@ public static class Paths
     /// <summary>随应用分发的内核路径（安装目录内，MSIX 下只读）。</summary>
     public static string CoreSourcePath => Path.Combine(CoreDir, "mihomo.exe");
     /// <summary>
-    /// 实际启动的内核路径。直接运行安装包中的文件，以保留 MSIX 的完整性保护；
-    /// 配置和运行时文件均通过 <c>-d</c> 参数写入数据目录，不需要修改安装目录。
+    /// 普通用户模式的内核更新器
     /// </summary>
-    public static string CoreExePath => CoreSourcePath;
+    public static Flux.Core.Update.MihomoUpdater CoreUpdater { get; private set; } = null!;
+
+    /// <summary>
+    /// 特权模式始终使用受保护的内核
+    /// </summary>
+    public static bool CanUseUserCore => !AppServices.Config.Settings.EnableTunMode && !TrayService.IsElevated();
+
+    /// <summary>
+    /// 配置校验和启动使用同一个内核
+    /// </summary>
+    public static string CoreExePath => CanUseUserCore ? CoreUpdater.ActivePath ?? CoreSourcePath : CoreSourcePath;
+
     /// <summary>旧版复制到数据目录的内核路径，仅用于升级时清理残留进程。</summary>
     public static string LegacyCoreExePath => Path.Combine(AppDataDir, "FluxCore.exe");
     public static string ClashConfigFile => Path.Combine(AppDataDir, "config.yaml");
@@ -55,6 +65,7 @@ public static class Paths
                 "flux");
         }
 
+        CoreUpdater = new(AppDataDir, System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture);
         LogsDir = Path.Combine(AppDataDir, "logs");
         ProfilesDir = Path.Combine(AppDataDir, "profiles");
         DataBackupDir = Path.Combine(AppDataDir, "backup");
@@ -67,13 +78,12 @@ public static class Paths
     }
 
     /// <summary>
-    /// 确认内置内核存在且可执行。不要将其复制到数据目录：这会使 MSIX 内
-    /// 已签名的文件脱离安装包，可能被另一台电脑上的应用控制策略拦截。
+    /// 确认当前选择的内核存在
     /// </summary>
     public static void EnsureCoreExecutable()
     {
-        if (!File.Exists(CoreSourcePath))
-            throw new FileNotFoundException(Flux.Services.L10n.T("Paths_CoreMissing"), CoreSourcePath);
+        if (!File.Exists(CoreExePath))
+            throw new FileNotFoundException(Flux.Services.L10n.T("Paths_CoreMissing"), CoreExePath);
 
     }
 }

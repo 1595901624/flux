@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>HTTP/SOCKS5 混合监听端口（1024-65535）</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>HTTP 代理端口</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>SOCKS5 代理端口</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>允许局域网连接</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>导出诊断包</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>导入 ZIP</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>恢复内置内核</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>内置内核</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>TUN 或管理员模式使用受保护的内核。请切换到普通模式后更新。</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>离线导入不会核对官方校验值。请仅运行来源可信的 Mihomo 内核。</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>切换内核会短暂中断代理连接，是否继续？</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>检查更新</value>

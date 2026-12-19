@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>HTTP/SOCKS5 Port (1024-65535)</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>HTTP-Proxyport</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>SOCKS5-Proxyport</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>LAN erlauben</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>Diagnose exportieren</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>ZIP importieren</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>Mitgelieferten Kern nutzen</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>Mitgelieferter Kern</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>TUN und der Administratormodus nutzen einen geschützten Kern. Zum Aktualisieren in den normalen Modus wechseln.</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>Beim Offline-Import wird die offizielle Prüfsumme nicht geprüft. Nur Mihomo aus vertrauenswürdigen Quellen ausführen.</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>Der Wechsel unterbricht kurz die Proxyverbindungen. Fortfahren?</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>Nach Updates suchen</value>

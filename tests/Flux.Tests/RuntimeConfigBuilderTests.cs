@@ -9,6 +9,34 @@ namespace Flux.Tests;
 /// <summary>运行时配置合成流水线测试：Merge 顺序、Seq 语义、控制面保护、DNS/TUN、链式代理。</summary>
 public class RuntimeConfigBuilderTests
 {
+    /// <summary>
+    /// 旧配置和订阅中的端口不能绕过独立开关，混合端口始终保留
+    /// </summary>
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData(8080, null)]
+    [InlineData(null, 1080)]
+    [InlineData(8080, 1080)]
+    public void Build_RespectsIndependentProxyPorts(int? httpPort, int? socksPort)
+    {
+        var input = new RuntimeConfigInput
+        {
+            ClashBase = YamlOps.ParseMapping("mixed-port: 7890\nport: 7899\nsocks-port: 7898")!,
+            Profile = YamlOps.ParseMapping("port: 9000\nsocks-port: 9001"),
+            HttpPort = httpPort,
+            SocksPort = socksPort,
+        };
+
+        var result = new RuntimeConfigBuilder().Build(input);
+        Assert.True(result.Success);
+        var config = result.Value!.Config;
+        Assert.Equal("7890", YamlOps.GetScalar(config, "mixed-port"));
+        Assert.Equal(httpPort?.ToString(), YamlOps.GetScalar(config, "port"));
+        Assert.Equal(socksPort?.ToString(), YamlOps.GetScalar(config, "socks-port"));
+        Assert.Equal("7899", YamlOps.GetScalar(input.ClashBase, "port"));
+        Assert.Equal("7898", YamlOps.GetScalar(input.ClashBase, "socks-port"));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

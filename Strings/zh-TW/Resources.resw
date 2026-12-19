@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>HTTP/SOCKS5 混合監聽連接埠（1024-65535）</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>HTTP 代理連接埠</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>SOCKS5 代理連接埠</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>允許區域網路連接</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>匯出診斷套件</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>匯入 ZIP</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>還原內建核心</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>內建核心</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>TUN 或系統管理員模式使用受保護的核心。請切換至一般模式後更新。</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>離線匯入不會核對官方校驗值。請只執行來源可信的 Mihomo 核心。</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>切換核心會短暫中斷代理連線，是否繼續？</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>檢查更新</value>

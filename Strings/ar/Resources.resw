@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>منفذ مختلط (1024-65535)</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>منفذ وكيل HTTP</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>منفذ وكيل SOCKS5</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>السماح بالشبكة المحلية</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>تصدير التشخيص</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>استيراد ZIP</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>استعادة النواة المدمجة</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>النواة المدمجة</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>يستخدم وضع TUN ووضع المسؤول نواة محمية. انتقل إلى الوضع العادي للتحديث.</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>لا يتحقق الاستيراد دون اتصال من المجموع الاختباري الرسمي. شغّل Mihomo من مصدر موثوق فقط.</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>سيقطع تبديل النواة اتصالات الوكيل لفترة قصيرة. هل تريد المتابعة؟</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>البحث عن تحديثات</value>

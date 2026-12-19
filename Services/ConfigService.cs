@@ -229,6 +229,16 @@ public partial class ConfigService
 
     public int MixedPort => GetPort("mixed-port", 7897);
 
+    /// <summary>
+    /// 独立 HTTP 监听使用的端口号
+    /// </summary>
+    public int HttpPort => GetPort("port", 7899);
+
+    /// <summary>
+    /// 独立 SOCKS5 监听使用的端口号
+    /// </summary>
+    public int SocksPort => GetPort("socks-port", 7898);
+
     // ---------- 订阅文件 ----------
 
     public string? GetProfileFileContent(ProfileItem item)
@@ -331,6 +341,8 @@ public partial class ConfigService
         {
             Profile = profile,
             ClashBase = ClashBase,
+            HttpPort = Settings.EnableHttpPort ? HttpPort : null,
+            SocksPort = Settings.EnableSocksPort ? SocksPort : null,
             ChainItems = ProfileEnhanceService.BuildChainItems(item),
             EnableTun = Settings.EnableTunMode,
             EnableBuiltinEnhance = true,

@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>HTTP/SOCKS5 порты</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>HTTP прокси порты</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>SOCKS5 прокси порты</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>LAN рөхсәт ит</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>Диагностиканы чыгару</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>ZIP импортлау</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>Эчке төшкә кайту</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>Эчке төш</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>TUN һәм администратор режимында сакланган төш кулланыла. Яңарту өчен гадәти режимга күчегез.</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>Офлайн импортта рәсми контроль сумма тикшерелми. Mihomo ны ышанычлы чыганактан гына эшләтегез.</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>Төшне алыштыру прокси тоташуларын кыска вакытка өзәчәк. Дәвам итергәме?</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>Яңартуларны тикшерү</value>

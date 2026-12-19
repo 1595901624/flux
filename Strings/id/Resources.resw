@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>Port campuran HTTP/SOCKS5</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>Port proksi HTTP</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>Port proksi SOCKS5</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>Izinkan LAN</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>Ekspor diagnostik</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>Impor ZIP</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>Pulihkan inti bawaan</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>Inti bawaan</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>Mode TUN dan administrator memakai inti terlindungi. Beralih ke mode normal untuk memperbarui.</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>Impor luring tidak memeriksa checksum resmi. Hanya jalankan Mihomo dari sumber tepercaya.</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>Pergantian inti akan memutus koneksi proksi sebentar. Lanjutkan?</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>Periksa pembaruan</value>

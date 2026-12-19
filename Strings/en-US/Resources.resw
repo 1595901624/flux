@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>HTTP/SOCKS5 mixed listen port (1024-65535)</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>HTTP proxy port</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>SOCKS5 proxy port</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>Allow LAN</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>Export diagnostics</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>Import ZIP</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>Restore bundled core</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>Bundled core</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>TUN and administrator modes use a protected core. Switch to normal mode to update.</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>Offline imports skip the official checksum. Only run Mihomo from a trusted source.</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>Switching cores will briefly interrupt proxy connections. Continue?</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>Check for updates</value>

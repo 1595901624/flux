@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>پورت ترکیبی HTTP/SOCKS5 (1024-65535)</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>پورت پروکسی HTTP</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>پورت پروکسی SOCKS5</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>اجازه LAN</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>خروجی عیب‌یابی</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>ورود ZIP</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>بازگردانی هسته داخلی</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>هسته داخلی</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>حالت TUN و مدیر از هسته محافظت‌شده استفاده می‌کنند. برای به‌روزرسانی به حالت عادی بروید.</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>در ورود آفلاین جمع کنترلی رسمی بررسی نمی‌شود. فقط Mihomo را از منبع مطمئن اجرا کنید.</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>تغییر هسته اتصال پراکسی را برای لحظه‌ای قطع می‌کند. ادامه می‌دهید؟</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>بررسی به‌روزرسانی</value>

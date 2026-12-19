@@ -21,6 +21,18 @@ public class AppSettings
     [YamlMember(Alias = "theme-color")]
     public string ThemeColor { get; set; } = ""; // 空 = 跟随系统强调色
 
+    /// <summary>
+    /// 是否启用独立 HTTP 代理端口
+    /// </summary>
+    [YamlMember(Alias = "enable-http-port")]
+    public bool EnableHttpPort { get; set; }
+
+    /// <summary>
+    /// 是否启用独立 SOCKS5 代理端口
+    /// </summary>
+    [YamlMember(Alias = "enable-socks-port")]
+    public bool EnableSocksPort { get; set; }
+
     [YamlMember(Alias = "enable-system-proxy")]
     public bool EnableSystemProxy { get; set; } = false;
 

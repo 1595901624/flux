@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>Смешанный порт HTTP/SOCKS5</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>Порт прокси HTTP</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>Порт прокси SOCKS5</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>Разрешить LAN</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>Экспортировать диагностику</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>Импорт ZIP</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>Вернуть встроенное ядро</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>Встроенное ядро</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>В режиме TUN и от имени администратора используется защищённое ядро. Для обновления перейдите в обычный режим.</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>При импорте без сети официальная контрольная сумма не проверяется. Запускайте Mihomo только из надёжных источников.</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>Смена ядра ненадолго прервёт соединения прокси. Продолжить?</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>Проверить обновления</value>

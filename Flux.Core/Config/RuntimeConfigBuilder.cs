@@ -49,6 +49,15 @@ public sealed class RuntimeConfigBuilder : IRuntimeConfigBuilder
 
         // 2. 控制面快照（来自应用基础配置，步骤 11 强制恢复）
         var snapshot = CaptureControlPlane(input.ClashBase);
+        // 基础配置保留端口号，只有开启的独立监听才进入最终配置
+        if (input.HttpPort is int httpPort)
+            snapshot["port"] = new YamlScalarNode(httpPort.ToString());
+        else
+            snapshot.Remove("port");
+        if (input.SocksPort is int socksPort)
+            snapshot["socks-port"] = new YamlScalarNode(socksPort.ToString());
+        else
+            snapshot.Remove("socks-port");
 
         // 3. 增强文件按序应用：全局 Merge → 订阅 Merge → 全局 Script → 订阅 Script → Seq
         var mergeItems = input.ChainItems.Where(i => i.Item.Type == ChainType.Merge).ToList();

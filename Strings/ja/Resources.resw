@@ -285,6 +285,12 @@
   <data name="Settings_CardMixedPort.Description" xml:space="preserve">
     <value>HTTP/SOCKS5混合待受ポート</value>
   </data>
+  <data name="Settings_CardHttpPort.Header" xml:space="preserve">
+    <value>HTTP プロキシポート</value>
+  </data>
+  <data name="Settings_CardSocksPort.Header" xml:space="preserve">
+    <value>SOCKS5 プロキシポート</value>
+  </data>
   <data name="Settings_CardAllowLan.Header" xml:space="preserve">
     <value>LAN接続を許可</value>
   </data>
@@ -443,6 +449,24 @@
   </data>
   <data name="Settings_ExportDiagnostics.Content" xml:space="preserve">
     <value>診断をエクスポート</value>
+  </data>
+  <data name="Core_Import.Content" xml:space="preserve">
+    <value>ZIP を読み込む</value>
+  </data>
+  <data name="Core_Restore.Content" xml:space="preserve">
+    <value>同梱コアに戻す</value>
+  </data>
+  <data name="Core_Bundled.Text" xml:space="preserve">
+    <value>同梱コア</value>
+  </data>
+  <data name="Core_Mode.Text" xml:space="preserve">
+    <value>TUN または管理者モードでは保護されたコアを使用します。通常モードで更新してください。</value>
+  </data>
+  <data name="Core_TrustZip.Text" xml:space="preserve">
+    <value>オフラインでは公式のチェックサムを照合しません。信頼できる Mihomo のみ実行してください。</value>
+  </data>
+  <data name="Core_RestartHint.Text" xml:space="preserve">
+    <value>コアの切り替えでプロキシ接続が一時的に切断されます。続行しますか？</value>
   </data>
   <data name="Settings_CheckUpdate.Content" xml:space="preserve">
     <value>更新を確認</value>

@@ -169,6 +169,16 @@ public sealed record RuntimeConfigInput
     /// <summary>按流水线顺序应用的增强文件。</summary>
     public IReadOnlyList<ChainItemWithContent> ChainItems { get; init; } = [];
 
+    /// <summary>
+    /// 独立 HTTP 代理端口，为空时关闭监听
+    /// </summary>
+    public int? HttpPort { get; init; }
+
+    /// <summary>
+    /// 独立 SOCKS5 代理端口，为空时关闭监听
+    /// </summary>
+    public int? SocksPort { get; init; }
+
     /// <summary>是否启用 TUN。</summary>
     public bool EnableTun { get; init; }
 
